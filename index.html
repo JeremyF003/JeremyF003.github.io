@@ -1584,6 +1584,61 @@
                 • Add a real-time plot on the front panel to visualise the waveform as it is captured.</p>
             `
         },
+                    // ========== NEW PROJECT: PHYSICS SANDBOX (Tkinter) ==========
+        {
+            title: "Physics Sandbox – Momentum Engine",
+            meta: "Personal Project | Python | Tkinter Physics Simulation",
+            tags: ["Python", "Tkinter", "Physics", "Elastic Collision", "Impulse Solver"],
+            desc: "A real-time 2D physics sandbox built with Python and Tkinter. Balls fall under gravity, bounce off the floor and side walls, and collide with each other using an impulse-based solver with a 0.9 restitution factor. Includes Restart and Add Ball controls.",
+            link: "#",
+            img: "physics_sandbox.jpg",
+            blog: true,
+            blogContent: `
+                <h3>Overview</h3>
+                <p>A desktop physics sandbox written in Python with Tkinter. Balls are created with random radii, masses, colours, and horizontal velocities, then updated every frame under gravity. Ball–ball collisions are resolved with an impulse-based solver that uses each ball's mass and a restitution factor of 0.9.</p>
+
+                <h3>Physics Model</h3>
+                <p>Motion is integrated with explicit Euler at <code>dt = 0.016 s</code>. Gravity is set to <code>g = 9.81 × 50</code>. The floor sits at <code>y = 420</code>; when a ball's bottom edge reaches it, the ball is repositioned on the floor and its vertical velocity is multiplied by <code>−0.75</code>. Side walls are at <code>x = 0</code> and <code>x = 650</code>; hitting either wall clamps the ball inside and flips the horizontal velocity.</p>
+
+                <h3>Collision Solver</h3>
+                <p>For every pair of balls, the code checks whether the distance between centres is less than the sum of their radii. If so, it computes the normal vector and the relative velocity along that normal, and only resolves the collision when <code>vel_along_normal &lt; 0</code> (balls approaching). The impulse is then applied using each ball's mass, followed by a positional separation step so balls don't stick:</p>
+
+                <div class="code-block"><code><span class="comment"># impulse scalar (elastic collision approx)</span>
+j = -(1 + 0.9) * vel_along_normal
+j /= (1/m1 + 1/m2)
+impulse_x = j * nx
+impulse_y = j * ny
+
+b1.vx -= impulse_x / m1
+b1.vy -= impulse_y / m1
+b2.vx += impulse_x / m2
+b2.vy += impulse_y / m2</code></div>
+
+                <h3>Update Loop &amp; Controls</h3>
+                <p>The simulation runs on Tkinter's <code>root.after(16, update)</code> loop, which steps and re-renders every ball each frame. The left panel has two buttons: <strong>Restart</strong> (deletes all balls and spawns two new ones) and <strong>Add Ball</strong> (spawns one ball at a random x position).</p>
+
+                <h3>Full Source (physics_sandbox.py)</h3>
+                <p>Download or copy the exact file below. Run it with <code>python physics_sandbox.py</code> (Tkinter ships with standard Python).</p>
+
+                <div style="margin:14px 0;">
+                    <button id="copyPyBtn" class="learn-more-btn" style="font-size:0.8rem; padding:6px 18px;">📋 Copy code</button>
+                    <a id="downloadPyBtn" class="learn-more-btn" style="font-size:0.8rem; padding:6px 18px; margin-left:8px;" download="physics_sandbox.py">⬇ Download .py</a>
+                </div>
+
+                <pre class="code-block" style="white-space:pre; overflow-x:auto;" id="pySourceBlock"></pre>
+
+                <div class="note-box">
+                    <p><span class="highlight">💡 Note:</span> This is a desktop Tkinter app, so it can't run inside the browser modal. Run the downloaded file locally with Python 3.</p>
+                </div>
+
+                <h3>Features</h3>
+                <p>• 60 Hz update loop via <code>root.after(16, update)</code><br>
+                • Gravity + floor bounce with a −0.75 velocity multiplier<br>
+                • Wall collisions that keep balls inside the canvas<br>
+                • Impulse-based ball–ball collisions using each ball's mass<br>
+                • Restart and Add Ball controls in the side panel</p>
+            `
+        },
 
         // ========== FUTURE PROJECT IDEAS ==========
         {
