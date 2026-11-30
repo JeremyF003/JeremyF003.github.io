@@ -1309,6 +1309,7 @@
             desc: "Developed a reflow soldering oven controller with real-time temperature profiling, programmed entirely in A51 assembly. Implemented PI control with triac switching.",
             link: "https://github.com/JeremyF003/Reflow-oven",
             img: "reflow.jpg"
+            demo: "https://youtu.be/LCQcdUno_wM"
         },
         {
             title: "Coin Picking Robot",
@@ -1317,6 +1318,7 @@
             desc: "Architected a remote-controlled robot that autonomously picks Canadian coins using inductive sensing. Wrote low-level C for PIC18 and EFM8, designed custom H-bridge, and 433MHz RF.",
             link: "https://github.com/JeremyF003/Picking-coin-robot",
             img: "coin.jpg"
+            demo: "https://youtu.be/vUvf4dFeYFs"
         },
         {
             title: "Line Following Robot",
@@ -1325,6 +1327,7 @@
             desc: "Programmed an autonomous line-following robot using PID-based steering correction. Implemented sensor fusion from 5-channel IR array with efficient C interrupt routines.",
             link: "https://github.com/JeremyF003/WheelsonRobot",
             img: "line.jpg"
+            demo: "https://youtu.be/4TCwV0an3ko"
         },
         {
             title: "Discrete H-Bridge Driver",
@@ -1758,6 +1761,10 @@ b2.vy += impulse_y / m2</code></div>
                 }
                 if (p.idea) {
                     buttonRow = `<span style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:#4a7a9a;">🚧 Coming soon</span>`;
+                }
+
+                if (p.demo) {
+                    buttonRow += `<a href="${p.demo}" target="_blank" rel="noopener" class="project-link-sm demo-btn">▶ Watch Demo</a>`;
                 }
 
                 const badgeHtml = p.idea ? `<div class="idea-badge">🚧 Idea</div>` : '';
