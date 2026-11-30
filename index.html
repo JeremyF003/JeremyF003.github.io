@@ -1456,13 +1456,35 @@
             link: "#",
             img: "alu.jpg"
         },
-        {
+               {
             title: "Closed-Loop Boost Converter",
-            meta: "Personal Project | Jan 2026",
-            tags: ["Power Electronics", "Arduino", "C++", "PWM", "Feedback Control"],
-            desc: "Designed and built a closed-loop DC-DC boost converter using an Arduino to regulate output voltage through PWM duty-cycle control. Implemented voltage feedback and optimized the feedback loop for stable output regulation.",
+            meta: "Personal Project | Jan 2026 | PID Feedback + Live Plot",
+            tags: ["Power Electronics", "ESP32", "PID", "Python", "PyQt6", "pyqtgraph", "Serial"],
+            desc: "Designed and built a closed-loop DC-DC boost converter whose output voltage is regulated by a PID controller on the ESP32. A Python script reads the output voltage over serial (9600 baud) and plots it live with pyqtgraph.",
             link: "#",
-            img: "boost_converter.jpg"
+            img: "boost_converter_nano.jpg",
+            blog: true,
+            blogContent: `
+                <h3>Overview</h3>
+                <p>The converter regulates its output voltage with a PID controller running on the ESP32, sending the measured output voltage over serial. A Python desktop script reads that stream, timestamps each sample, and plots voltage vs. time in real time.</p>
+
+                <h3>Python Monitor Script</h3>
+                <p>The script opens the serial port at 9600 baud, waits 2 seconds for the ESP32 to reset, then reads newline-terminated voltage values in a 10 ms QTimer callback. Each value is parsed as a float, appended to <code>time_data</code> and <code>voltage_data</code>, and pushed to the pyqtgraph curve. Bad lines raise <code>ValueError</code> and are ignored. The plot has grid lines enabled and mouse zoom/drag enabled on both axes.</p>
+
+                <h3>Full Source (boost_monitor.py)</h3>
+                <p>Run with <code>python boost_monitor.py</code>. Change <code>PORT</code> and <code>BAUD</code> at the top to match your board.</p>
+
+                <div style="margin:14px 0;">
+                    <button id="copyBoostPyBtn" class="learn-more-btn" style="font-size:0.8rem; padding:6px 18px;">📋 Copy code</button>
+                    <a id="downloadBoostPyBtn" class="learn-more-btn" style="font-size:0.8rem; padding:6px 18px; margin-left:8px;" download="boost_monitor.py">⬇ Download .py</a>
+                </div>
+
+                <pre class="code-block" style="white-space:pre; overflow-x:auto;" id="boostPySourceBlock"></pre>
+
+                <div class="note-box">
+                    <p><span class="highlight">💡 Note:</span> This script needs a real serial connection to the board, so it can't run inside the browser modal. Run it locally with Python 3 after installing <code>pyserial</code>, <code>PyQt6</code>, and <code>pyqtgraph</code>.</p>
+                </div>
+            `
         },
         {
             title: "E-Ball Model",
@@ -1640,7 +1662,17 @@ b2.vy += impulse_y / m2</code></div>
             `
         },
 
-        // ========== FUTURE PROJECT IDEAS ==========
+             // ========== FUTURE PROJECT IDEAS ==========
+        {
+            title: "Analog Boost Converter (No MCU)",
+            meta: "Future Project | Idea",
+            tags: ["Analog Control", "Op-Amp PID", "Boost Converter", "No Microcontroller"],
+            desc: "Closed-loop boost converter implemented entirely in analog hardware — no microcontroller and no firmware. Intended to use an op-amp error amplifier and compensation network to regulate the output voltage, with the PWM/switch drive handled by dedicated analog circuitry.",
+            link: "#",
+            img: "",
+            idea: true
+        },
+       
         {
             title: "Sensorless BLDC Motor Driver",
             meta: "Future Project | Idea",
