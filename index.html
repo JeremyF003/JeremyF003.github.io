@@ -1368,22 +1368,12 @@
                 <h3>Topology: Four MOSFETs, Two High-Side, Two Low-Side</h3>
                 <p>The bridge uses two IRF3205 N-channel MOSFETs on the low side and two IRF9540N P-channel MOSFETs on the high side. By turning on diagonally opposite pairs (Q1+Q4 or Q2+Q3), the motor sees either +V or −V across its terminals, giving full bidirectional control from a single supply rail.</p>
 
-                <div class="blog-image-placeholder">
-                    <span class="icon">🔌</span>
-                    <div>Discrete H-Bridge Schematic</div>
-                    <span class="caption">[Insert your schematic here]</span>
-                </div>
+                <img src="H_bridge_schematic.jpg" alt="Motor Driver" class="blog-image" loading="lazy" decoding="async">
 
                 <h3>Gate Drive: Why the ESP32 Alone Isn't Enough</h3>
                 <p>The IRF3205 has a gate threshold voltage around 2–4 V, but to fully enhance it and get a low R<sub>DS(on)</sub>, you need closer to 10 V at the gate. Driving it directly from a 3.3 V ESP32 GPIO leaves the FET in the linear region, where it dissipates huge amounts of power and can overheat quickly. The IRF9540N P-channel high-side FETs have the same problem in reverse: their gates need to be pulled well below the source rail to turn on.</p>
 
                 <p>To solve this, I added a 2N2222 BJT inverter stage on each gate. The ESP32 drives the BJT base through a current-limiting resistor; when the BJT saturates, it pulls the MOSFET gate to the appropriate rail, providing the full voltage swing the FET needs. A 10 kΩ pull-up (or pull-down) resistor holds the gate in its default state when the BJT is off, preventing floating gates and accidental turn-on during MCU reset.</p>
-
-                <div class="blog-image-placeholder">
-                    <span class="icon">📊</span>
-                    <div>BJT Gate Driver Stage</div>
-                    <span class="caption">[Insert gate driver schematic or scope capture]</span>
-                </div>
 
                 <div class="note-box">
                     <p><span class="highlight">⚠️ Dead Time:</span> Never turn on both FETs on the same leg at the same time. Even a few microseconds of overlap creates a direct short from V+ to ground — "shoot-through" — which will destroy the FETs almost instantly. I enforce dead time in firmware between every direction change.</p>
@@ -1393,31 +1383,32 @@
                 <p>Speed is controlled with the ESP32's LEDC peripheral, which gives hardware-timed PWM without CPU intervention. Direction is set by which diagonal pair is active; the duty cycle then scales the average voltage seen by the motor. Here's the core of the control logic:</p>
 
                 <div class="code-block"><code><span class="comment">// Bidirectional motor control on ESP32</span>
-<span class="kw">#define</span> IN1 <span class="num">18</span>
-<span class="kw">#define</span> IN2 <span class="num">19</span>
-<span class="kw">#define</span> PWM_FREQ <span class="num">20000</span>   <span class="comment">// 20 kHz, above audible range</span>
-<span class="kw">#define</span> PWM_RES  <span class="num">8</span>
-
-<span class="kw">void</span> <span class="func">setMotor</span>(<span class="kw">int</span> speed) {
-    <span class="kw">if</span> (speed &gt;= <span class="num">0</span>) {
-        <span class="func">ledcWrite</span>(<span class="num">0</span>, <span class="num">0</span>);
-        <span class="func">ledcWrite</span>(<span class="num">1</span>, speed);
-    } <span class="kw">else</span> {
-        <span class="func">ledcWrite</span>(<span class="num">1</span>, <span class="num">0</span>);
-        <span class="func">ledcWrite</span>(<span class="num">0</span>, -speed);
-    }
-}</code></div>
+                <span class="kw">#define</span> IN1 <span class="num">18</span>
+                <span class="kw">#define</span> IN2 <span class="num">19</span>
+                <span class="kw">#define</span> PWM_FREQ <span class="num">20000</span>   <span class="comment">// 20 kHz, above audible range</span>
+                <span class="kw">#define</span> PWM_RES  <span class="num">8</span>
+                
+                <span class="kw">void</span> <span class="func">setMotor</span>(<span class="kw">int</span> speed) {
+                    <span class="kw">if</span> (speed &gt;= <span class="num">0</span>) {
+                        <span class="func">ledcWrite</span>(<span class="num">0</span>, <span class="num">0</span>);
+                        <span class="func">ledcWrite</span>(<span class="num">1</span>, speed);
+                    } <span class="kw">else</span> {
+                        <span class="func">ledcWrite</span>(<span class="num">1</span>, <span class="num">0</span>);
+                        <span class="func">ledcWrite</span>(<span class="num">0</span>, -speed);
+                    }
+                }</code></div>
 
                 <p>Running the PWM at 20 kHz puts the switching frequency above the audible range, which eliminates the high-pitched whine you get from lower-frequency PWM. It also reduces current ripple in the motor windings, at the cost of slightly higher switching losses in the FETs.</p>
 
                 <h3>Testing & Results</h3>
-                <p>I tested the bridge with a small brushed DC motor and a bench supply current-limited to 2 A. The FETs stayed cool to the touch at moderate duty cycles, and the motor ran smoothly in both directions with no audible PWM tone. A quick scope capture of the gate waveform confirmed clean, fast edges with no significant ringing — the BJT driver was doing its job.</p>
+                <p>I tested the bridge with a small brushed DC motor and a bench supply current-limited to 2 A. The FETs stayed cool to the touch at moderate duty cycles, and the motor ran smoothly in both directions with no audible PWM tone.</p>
 
                 <h3>Lessons Learned</h3>
-                <p>• Always check the gate threshold and R<sub>DS(on)</sub> at your actual drive voltage — the datasheet "on" numbers assume 10 V gate drive.<br>
-                • Pull-up/pull-down resistors on the gates are non-negotiable; a floating gate during boot can smoke a FET.<br>
-                • Dead time in firmware is cheap insurance against shoot-through.<br>
-                • Freewheeling diodes (or the FETs' body diodes) matter — inductive kickback from the motor has to go somewhere.</p>
+                <h3>Lessons Learned</h3>
+                <p>• Check the gate threshold and R<sub>DS(on)</sub> at your actual drive voltage. The datasheet "on" numbers assume 10 V gate drive, and V<sub>GS(th)</sub> is only where the FET starts to conduct.<br>
+                • Conduction loss is P = I<sub>DS</sub><sup>2</sup> · R<sub>DS(on)</sub>, so the P-channel high side runs much hotter. The IRF9540N (about 117 mΩ) dissipates roughly 14× more than the IRF3205 (about 8 mΩ) at the same current.<br>
+                • Freewheeling diodes (or the FETs' body diodes) matter, because inductive kickback from the motor has to go somewhere.<br>
+                • Add a bulk capacitor (330 µF) at the supply, with a small ceramic next to the FETs, so current pulses and braking energy don't disturb the rail.</p>
             `
         },
         {
