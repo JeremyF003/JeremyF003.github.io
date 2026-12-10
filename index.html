@@ -1261,27 +1261,19 @@
                 <h3>Mechanical Design: Rotary-to-Linear Motion</h3>
                 <p>In order to drive the motor, we needed some sort of rotational-to-linear mechanism. For this project we decided to go with a timing belt and pulley system. This converts the rotation of the DC motor into precise linear motion, allowing the solenoid carriage to position itself accurately over each piano key.</p>
 
-                               <img src="timing-belt.jpg" alt="Timing belt and pulley assembly" class="blog-image" loading="lazy" decoding="async">
+                <img src="timing-belt.jpg" alt="Timing belt and pulley assembly" class="blog-image" loading="lazy" decoding="async">
 
                 <h3>Motor Driver: Discrete H-Bridge</h3>
                 <p>To drive the motor forward and backward, we need a motor driver. Since this is a brushed DC motor, a very common motor driver topology is the H-bridge — made of 2 P-channel and 2 N-channel MOSFETs. The classic configuration is shown below.</p>
 
-                <div class="blog-image-placeholder">
-                    <span class="icon">🔌</span>
-                    <div>Classic H-Bridge Configuration</div>
-                    <span class="caption">[Insert schematic of the H-bridge]</span>
-                </div>
+               <img src="common_h_bridge.jpg" alt="Common H Bridge Configuration" class="blog-image" loading="lazy" decoding="async">
 
                 <p>However, the MOSFETs we selected were not able to be driven with a 3.3V gate voltage directly from the ESP32. Their threshold voltage required a higher gate drive. So we implemented a BJT inverter gate driver stage to boost the signal.</p>
 
                 <p>Due to the relatively low current consumption of the DC motor, this type of gate driver was sufficient. It is important to mention that for a more demanding type of motor — such as a brushless DC motor (BLDC) — another type of gate driver with faster switching and higher current capability would be needed.</p>
 
-                <div class="blog-image-placeholder">
-                    <span class="icon">📊</span>
-                    <div>LTspice Simulation: BJT Gate Driver</div>
-                    <span class="caption">[Insert LTspice simulation screenshot]</span>
-                </div>
-
+                <img src="h_bridge_robo.jpg" alt="H-Bridge for Robo-Maestro" class="blog-image" loading="lazy" decoding="async">
+                
                 <div class="note-box">
                     <p><span class="highlight">⚠️ Note:</span> Be careful of LTspice simulations! Sometimes they can work perfectly in simulation but <span class="highlight">fail in real life</span>. Parasitic capacitances, PCB trace inductance, and component tolerances can cause unexpected behaviour. Always prototype before ordering a PCB — this is a tip that will save you money!</p>
                 </div>
@@ -1289,23 +1281,35 @@
                 <h3>Firmware: Discrete PID Controller in C++</h3>
                 <p>Here's a simplified version of the discrete PID controller running on the ESP32 with a 1 kHz sampling rate:</p>
 
-                <div class="code-block"><code><span class="comment">// Discrete PID Controller for ESP32</span>
-<span class="comment">// Sampling time: 1 ms</span>
-<span class="kw">float</span> <span class="func">pid_update</span>(<span class="kw">float</span> setpoint, <span class="kw">float</span> measurement, <span class="kw">float</span> dt) {
-    <span class="kw">static</span> <span class="kw">float</span> integral = <span class="num">0.0</span>;
-    <span class="kw">static</span> <span class="kw">float</span> prev_error = <span class="num">0.0</span>;
-    <span class="kw">float</span> error = setpoint - measurement;
-    integral += error * dt;
-    <span class="kw">float</span> derivative = (error - prev_error) / dt;
-    <span class="kw">float</span> output = Kp * error + Ki * integral + Kd * derivative;
-    prev_error = error;
-    <span class="kw">return</span> output;
-}</code></div>
+               <div class="code-block"><code><span class="comment">// ================= PID =================</span>
+                <span class="type">float</span> <span class="func">pid</span>(<span class="type">float</span> setpoint, <span class="type">float</span> measurement, <span class="type">float</span> dt)
+                {
+                  e = setpoint - measurement;
+                
+                  <span class="kw">if</span> (<span class="func">fabs</span>(e) &lt; <span class="num">0.5</span>) e = <span class="num">0</span>;
+                
+                  <span class="kw">static</span> <span class="type">float</span> dedtF = <span class="num">0</span>;
+                  <span class="type">float</span> alpha = <span class="num">0.8</span>;
+                
+                  dedt = (e - eprev) / dt;
+                  dedtF = alpha * dedtF + (<span class="num">1</span> - alpha) * dedt;
+                
+                  eintegral += e * dt;
+                  eintegral = <span class="func">constrain</span>(eintegral, <span class="num">-300</span>, <span class="num">300</span>);
+                
+                  <span class="type">float</span> output = kp * e + kd * dedtF + ki * eintegral;
+                  output = <span class="func">constrain</span>(output, <span class="num">-255</span>, <span class="num">255</span>);
+                
+                  <span class="kw">if</span> (<span class="func">fabs</span>(output) &lt; <span class="num">5</span>) output = <span class="num">0</span>;
+                
+                  eprev = e;
+                  <span class="kw">return</span> output;
+                }</code></div>
 
                 <p>The PID gains <span class="var">Kp</span>, <span class="var">Ki</span>, and <span class="var">Kd</span> are defined as global constants and tuned empirically. The controller runs in a timer interrupt to ensure consistent timing.</p>
 
                 <h3>Control Algorithm: Tuning & Performance</h3>
-                <p>The ESP32 runs the PID loop at 1 kHz. Position feedback comes from an AS5600 magnetic encoder mounted on the motor shaft. The PID outputs a PWM duty cycle that drives the motor to the desired position with minimal overshoot.</p>
+                <p>The ESP32 runs the PID loop at 1 kHz (due to I2C communication). Position feedback comes from an AS5600 magnetic encoder mounted on the motor shaft. The PID outputs a PWM duty cycle that drives the motor to the desired position with minimal overshoot.</p>
 
                 <p>Tuning the PID gains was done empirically — first setting Kp, then Ki, and finally Kd to dampen oscillations. The final controller achieved positioning accuracy within ±0.5 mm, which is sufficient for striking the piano keys reliably.</p>
 
@@ -1314,9 +1318,12 @@
 
                 <p>Key takeaways from this project:</p>
                 <p>• Real-time control requires careful attention to timing — interrupt service routines must be kept short.<br>
-                • Always verify the gate drive voltage for MOSFETs — a 3.3V logic level is not always sufficient.<br>
+                • Always verify the gate drive voltage for MOSFETs, a 3.3V logic level is not always sufficient.<br>
                 • System modelling (even a simple first-order model) helps a lot when tuning PID gains.<br>
-                • Test your motor driver with a dummy load before connecting the actual motor!</p>
+                • Test your motor driver with a dummy load before connecting the actual motor!
+                • Do not rely too much on LTSpice simulations.
+                • Be careful about inductive kickback.</p>
+                
             `
         },
         {
