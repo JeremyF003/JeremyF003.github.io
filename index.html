@@ -1120,15 +1120,16 @@
                 <div class="hero-right">
                     <h1 id="typing-name"></h1>
                     <div class="badge-row">
-                        <span class="eng-badge">⚡ Embedded Systems</span>
-                        <span class="eng-badge">🔧 Control Theory</span>
-                        <span class="eng-badge">📡 IoT & RF</span>
-                        <span class="eng-badge">💡 FPGA / uC</span>
+                        <span class="eng-badge">⚡ Embedded Firmware</span>
+                        <span class="eng-badge">🔧 Motor & PID Control</span>
+                        <span class="eng-badge">🛠️ PCB Design (Altium)</span>
+                        <span class="eng-badge">🔬 Analog Instrumentation</span>
+                        <span class="eng-badge">💡 FPGA / Verilog</span>
                     </div>
                     <p class="about">
-                        I am a third-year Electrical Engineering student at the University of British Columbia (UBC) with a deep passion for circuits, mathematics, physics, and control systems.
-                        My expertise spans low-level firmware, motor control, and sensor integration. I bridge theoretical rigor with hands-on prototyping — from BLDC drivers to precision temperature controllers.
-                        Actively seeking research and industry roles to drive next-generation embedded solutions.
+                       Hi, I'm Jeremy, an Electrical Engineering student at UBC with a passion for circuits, math, and physics. 
+                        I enjoy working across the stack, from analog hardware and PCB design to firmware and control systems. 
+                        I'm looking for research and industry roles where I can build real-world embedded solutions.
                     </p>
                     <a class="scroll-down" id="exploreBtn">
                         <div class="arrow"></div>
@@ -1211,7 +1212,7 @@
         </div>
 
         <div class="footer-note">
-            ⚡ Electrical Engineering · UBC | Firmware · Control · Electronics
+            Jeremy Fernandez · Electrical Engineering @ UBC · Firmware, Control, Electronics
         </div>
     </div>
 
@@ -1226,25 +1227,24 @@
         // ================================================================
         const projectData = [
         {
-            title: "Robo-Maestro",
+            title: "The Robo-Maestro",
             meta: "UBC | Jan 2026 – Apr 2026 | PID Controller",
-            tags: ["ESP32", "C++", "Arduino IDE", "PID Control", "H-Bridge", "AS5600 Encoder"],
-            desc: "Designed and developed an electromechanical piano-playing robot using a DC motor and two solenoids. Programmed embedded firmware in C++ on an ESP32 using the Arduino IDE and implemented a PID controller for precise linear positioning with a timing belt system and AS5600 magnetic encoder.",
-            link: "#",
+            tags: ["ESP32", "Embedded C++", "PID Control", "H-Bridge Design", "MOSFET Gate Driver", "AS5600 Encoder", "LTspice"],
+            desc: "Designed and developed an electromechanical piano-playing robot using a DC motor and two solenoids. Programmed embedded firmware in C++ on an ESP32 using the Arduino IDE and implemented a PID controller for precise linear positioning with a timing belt system and AS5600 magnetic encoder. Achieved a 0.5mm tolerance",
+            link: "https://github.com/JeremyF003/The_Robo_Maestro",
             img: "robomaestro.jpg",
             blog: true,
             blogContent: `
                 <h3>Motivation & System Overview</h3>
-                <p>The reason behind this project was to learn about system modelling and real-life applications of a discrete PID controller on an ESP32 microcontroller. Building a piano-playing robot combines mechanical actuation, real-time control, and embedded systems — making it an ideal challenge for an electrical engineering student.</p>
+                <p>The reason behind this project was to learn about system modelling and real-life applications of a discrete PID controller on an ESP32 microcontroller. Building a piano-playing robot combines mechanical actuation, real-time control, and embedded systems — making it an ideal challenge for an electrical engineering student. Also to pass a course.</p>
 
                 <h3>Mechanical Design: Rotary-to-Linear Motion</h3>
                 <p>In order to drive the motor, we needed some sort of rotational-to-linear mechanism. For this project we decided to go with a timing belt and pulley system. This converts the rotation of the DC motor into precise linear motion, allowing the solenoid carriage to position itself accurately over each piano key.</p>
 
-                <div class="blog-image-placeholder">
-                    <span class="icon">⚙️</span>
-                    <div>Timing Belt & Pulley Assembly</div>
-                    <span class="caption">[Insert photo of the timing belt mechanism]</span>
-                </div>
+                <figure class="blog-image">
+                <img src="images/timing-belt.jpg" alt="Timing belt and pulley assembly on the Robo-Maestro" loading="lazy">
+                <figcaption>Timing belt and pulley assembly driven by the DC motor.</figcaption>
+                </figure>
 
                 <h3>Motor Driver: Discrete H-Bridge</h3>
                 <p>To drive the motor forward and backward, we need a motor driver. Since this is a brushed DC motor, a very common motor driver topology is the H-bridge — made of 2 P-channel and 2 N-channel MOSFETs. The classic configuration is shown below.</p>
