@@ -1306,7 +1306,7 @@
                   <span class="kw">return</span> output;
                 }</code></div>
 
-                <p>The PID gains <span class="var">Kp</span>, <span class="var">Ki</span>, and <span class="var">Kd</span> are defined as global constants and tuned empirically. The controller runs in a timer interrupt to ensure consistent timing.</p>
+                <p>The PID gains <span class="var">Kp</span>, <span class="var">Ki</span>, and <span class="var">Kd</span> are defined as global constants and tuned empirically. The controller runs in a non-blocking millis()-based loop at 1 kHz.</p>
 
                 <h3>Control Algorithm: Tuning & Performance</h3>
                 <p>The ESP32 runs the PID loop at 1 kHz (due to I2C communication). Position feedback comes from an AS5600 magnetic encoder mounted on the motor shaft. The PID outputs a PWM duty cycle that drives the motor to the desired position with minimal overshoot.</p>
@@ -1314,10 +1314,10 @@
                 <p>Tuning the PID gains was done empirically — first setting Kp, then Ki, and finally Kd to dampen oscillations. The final controller achieved positioning accuracy within ±0.5 mm, which is sufficient for striking the piano keys reliably.</p>
 
                 <h3>Results & Lessons Learned</h3>
-                <p>The Robo-Maestro successfully plays simple melodies by actuating solenoids that strike the piano keys. The system responds to MIDI commands sent over UART, making it expandable for more complex compositions.</p>
+                <p>The Robo-Maestro successfully plays simple melodies by actuating solenoids that strike the piano keys. </p>
 
                 <p>Key takeaways from this project:</p>
-                <p>• Real-time control requires careful attention to timing — interrupt service routines must be kept short.<br>
+                <p>• Real-time control requires careful attention to timing (Sensor communication).<br>
                 • Always verify the gate drive voltage for MOSFETs, a 3.3V logic level is not always sufficient.<br>
                 • System modelling (even a simple first-order model) helps a lot when tuning PID gains.<br>
                 • Test your motor driver with a dummy load before connecting the actual motor!
