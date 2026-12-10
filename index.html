@@ -1211,7 +1211,7 @@
         </div>
 
         <div class="footer-note">
-            ⚡ Electrical Engineering · UBC | Firmware · Control · PCB
+            ⚡ Electrical Engineering · UBC | Firmware · Control · Electronics
         </div>
     </div>
 
@@ -1500,19 +1500,19 @@
 
         // ========== NEW PROJECT: TRIUMF PCB ==========
         {
-            title: "TRIUMF BJT Impedance Tester PCB",
-            meta: "TRIUMF | Under Dr. Leonid Kurchaninov | 2024–2025",
-            tags: ["PCB Design", "Impedance Measurement", "SMD BJT", "Analog Front-End", "KiCad"],
-            desc: "Designed and tested a custom PCB at TRIUMF under Dr. Leonid Kurchaninov to measure the impedance of an SMD bipolar junction transistor at a designated operating point. The board incorporates a precision AC excitation source, a transimpedance amplifier, and a phase-sensitive detector to extract the complex impedance of the device under test.",
+            title: "BJT Output Impedance PCB",
+            meta: "TRIUMF | 2026",
+            tags: ["PCB Design", "Impedance Measurement", "SMD BJT", "Altium"],
+            desc: "Designed and tested a custom PCB at TRIUMF under Dr. Leonid Kurchaninov to measure the output impedance of an SMD bipolar junction transistor at a designated operating point.",
             link: "#",
             img: "triumf_impedance_pcb.jpg",   // placeholder – replace with actual image
-            blog: true,
+            blog: false,
             blogContent: `
                 <h3>Motivation & Context</h3>
-                <p>While working at TRIUMF (Canada's particle accelerator centre) under the supervision of Dr. Leonid Kurchaninov, I was tasked with building a dedicated impedance tester for surface-mount bipolar junction transistors (BJTs). The goal was to characterise the small-signal impedance of an SMD BJT at a specific DC bias point — a measurement that is critical for understanding device behaviour in low-noise analogue circuits.</p>
+                <p>While working at TRIUMF under the supervision of Dr. Leonid Kurchaninov, I was tasked with building a dedicated impedance tester for surface-mount bipolar junction transistors (BJTs). The goal was to characterise the small-signal impedance of an SMD BJT at a specific DC bias point.</p>
 
                 <h3>System Architecture</h3>
-                <p>The tester is built around a precision AC excitation source that injects a small sinusoidal current into the base or collector of the BJT. The resulting voltage across the device is measured with a high-impedance buffer, while the current is sensed through a transimpedance amplifier (TIA). A phase-sensitive detector (PSD) then extracts the in-phase and quadrature components, allowing the complex impedance (R + jX) to be computed at the chosen frequency.</p>
+                <p>The resulting voltage across the device is measured with a high-impedance buffer, while the current is sensed through a transimpedance amplifier (TIA). A phase-sensitive detector (PSD) then extracts the in-phase and quadrature components,</p>
 
                 <div class="blog-image-placeholder">
                     <span class="icon">🔬</span>
@@ -1558,7 +1558,7 @@
             desc: "Developed a LabVIEW application that automates the acquisition of waveform data from a digital oscilloscope, processes the measurements, and exports the results to both individual .csv files and a consolidated final output .csv file for streamlined analysis.",
             link: "#",
             img: "labview_scope_logger.jpg",   // placeholder – replace with actual image
-            blog: true,
+            blog: false,
             blogContent: `
                 <h3>Motivation & Overview</h3>
                 <p>In many electronics labs, capturing data from an oscilloscope is a repetitive, error-prone manual process. I built a LabVIEW virtual instrument (VI) that automates the entire workflow: it connects to a digital oscilloscope over USB/GPIB, triggers a measurement, reads the waveform, and saves the data to a structured CSV file. A final summary CSV aggregates key metrics (e.g., peak-to-peak voltage, rise time, frequency) from each acquisition, making it easy to post-process large batches of measurements.</p>
@@ -1615,9 +1615,9 @@
             meta: "Personal Project | Python | Tkinter Physics Simulation",
             tags: ["Python", "Tkinter", "Physics", "Elastic Collision", "Impulse Solver"],
             desc: "A real-time 2D physics sandbox built with Python and Tkinter. Balls fall under gravity, bounce off the floor and side walls, and collide with each other using an impulse-based solver with a 0.9 restitution factor. Includes Restart and Add Ball controls.",
-            link: "#",
+            link: "https://github.com/JeremyF003/Physics_Sandbox_.git",
             img: "physics_sandbox.jpg",
-            blog: true,
+            blog: false,
             blogContent: `
                 <h3>Overview</h3>
                 <p>A desktop physics sandbox written in Python with Tkinter. Balls are created with random radii, masses, colours, and horizontal velocities, then updated every frame under gravity. Ball–ball collisions are resolved with an impulse-based solver that uses each ball's mass and a restitution factor of 0.9.</p>
