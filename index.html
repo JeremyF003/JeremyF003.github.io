@@ -1416,7 +1416,7 @@
             meta: "Personal Project | 2026",
             tags: ["SOLIDWORKS", "Mechanical Design", "CAD", "Gear Design"],
             desc: "Designed a functional automotive-style differential assembly in SOLIDWORKS, modeling gears, shafts, bearings, and housing. Verified kinematic motion for torque distribution.",
-            link: "#",
+            link: "https://github.com/JeremyF003/Differential_Drive_CAD.git",
             img: "differential.jpg",
             blog: false,
             blogContent: `
@@ -1519,7 +1519,7 @@
             meta: "TRIUMF | 2026",
             tags: ["PCB Design", "Impedance Measurement", "SMD BJT", "Altium"],
             desc: "Designed and tested a custom PCB at TRIUMF under Dr. Leonid Kurchaninov to measure the output impedance of an SMD bipolar junction transistor at a designated operating point.",
-            link: "#",
+            link: "https://github.com/JeremyF003/Impedance_tester",
             img: "triumf_impedance_pcb.jpg",   // placeholder – replace with actual image
             blog: false,
             blogContent: `
@@ -1544,7 +1544,7 @@
 
                 <div class="blog-image-placeholder">
                     <span class="icon">📐</span>
-                    <div>PCB Layout (KiCad)</div>
+                    <div>PCB Layout (Altium)</div>
                     <span class="caption">[Insert PCB layout screenshot]</span>
                 </div>
 
@@ -1571,7 +1571,7 @@
             meta: "Personal / Lab Automation | 2025",
             tags: ["LabVIEW", "Instrument Control", "Data Acquisition", "CSV Export", "Automation"],
             desc: "Developed a LabVIEW application that automates the acquisition of waveform data from a digital oscilloscope, processes the measurements, and exports the results to both individual .csv files and a consolidated final output .csv file for streamlined analysis.",
-            link: "#",
+            link: "https://github.com/JeremyF003/Data_logger_LabVIEW",
             img: "labview_scope_logger.jpg",   // placeholder – replace with actual image
             blog: false,
             blogContent: `
@@ -1597,19 +1597,19 @@
                 • <strong>Final summary file:</strong> After all acquisitions, the VI generates a master .csv containing the filename, timestamp, and computed metrics for each trace.</p>
 
                 <div class="code-block"><code><span class="comment">// Simplified block diagram logic (pseudo-code representation)</span>
-<span class="comment">// 1. Configure scope</span>
-<span class="func">VISA Write</span>(":TIMEBASE:SCALE 1e-3")
-<span class="func">VISA Write</span>(":CHANNEL1:RANGE 5")
-<span class="comment">// 2. Loop for N acquisitions</span>
-<span class="kw">For</span> i = 1 <span class="kw">to</span> N:
-    <span class="func">VISA Write</span>(":SINGLE")     <span class="comment">// arm trigger</span>
-    <span class="func">Wait for trigger</span>()
-    waveform = <span class="func">VISA Read</span>(":WAVEFORM:DATA?")
-    <span class="func">Write CSV</span>("trace_" + i + ".csv", waveform)
-    metrics = <span class="func">ComputeMetrics</span>(waveform)
-    <span class="func">Append to Summary</span>(metrics)
-<span class="comment">// 3. Write final summary CSV</span>
-<span class="func">Write CSV</span>("summary.csv", allMetrics)</code></div>
+                <span class="comment">// 1. Configure scope</span>
+                <span class="func">VISA Write</span>(":TIMEBASE:SCALE 1e-3")
+                <span class="func">VISA Write</span>(":CHANNEL1:RANGE 5")
+                <span class="comment">// 2. Loop for N acquisitions</span>
+                <span class="kw">For</span> i = 1 <span class="kw">to</span> N:
+                    <span class="func">VISA Write</span>(":SINGLE")     <span class="comment">// arm trigger</span>
+                    <span class="func">Wait for trigger</span>()
+                    waveform = <span class="func">VISA Read</span>(":WAVEFORM:DATA?")
+                    <span class="func">Write CSV</span>("trace_" + i + ".csv", waveform)
+                    metrics = <span class="func">ComputeMetrics</span>(waveform)
+                    <span class="func">Append to Summary</span>(metrics)
+                <span class="comment">// 3. Write final summary CSV</span>
+                <span class="func">Write CSV</span>("summary.csv", allMetrics)</code></div>
 
                 <h3>Results & Impact</h3>
                 <p>The tool reduced a 30-minute manual data-collection task to under a minute. It has been used in my coursework and personal projects to characterise filters, measure transient responses, and log long-term signal behaviour. The consolidated CSV output made it trivial to import the data into Python or Excel for further analysis and plotting.</p>
