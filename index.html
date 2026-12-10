@@ -1241,7 +1241,10 @@
                 <h3>Mechanical Design: Rotary-to-Linear Motion</h3>
                 <p>In order to drive the motor, we needed some sort of rotational-to-linear mechanism. For this project we decided to go with a timing belt and pulley system. This converts the rotation of the DC motor into precise linear motion, allowing the solenoid carriage to position itself accurately over each piano key.</p>
 
-                <img src="timing-belt.jpg" alt="Timing belt and pulley assembly" class="blog-image" loading="lazy" decoding="async">
+                                <figure class="blog-figure">
+                    <img src="timing_belt.jpg" alt="Timing belt and pulley assembly" class="blog-image" loading="lazy" decoding="async">
+                    <figcaption>Timing belt & pulley assembly — rotary-to-linear conversion for the solenoid carriage.</figcaption>
+                </figure>
 
                 <h3>Motor Driver: Discrete H-Bridge</h3>
                 <p>To drive the motor forward and backward, we need a motor driver. Since this is a brushed DC motor, a very common motor driver topology is the H-bridge — made of 2 P-channel and 2 N-channel MOSFETs. The classic configuration is shown below.</p>
