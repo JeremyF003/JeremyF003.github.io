@@ -261,6 +261,34 @@ section {
   border: 1px solid rgba(255,255,255,0.05);
 }
 
+/* ===== IN-MODAL BLOG IMAGES (timing belt, schematics, etc.) ===== */
+.modal-content .blog-section .blog-image {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  background: #0a1018;
+  display: block;
+  margin: 16px 0 20px;
+}
+
+.modal-content .blog-section .blog-figure {
+  margin: 16px 0 20px;
+}
+.modal-content .blog-section .blog-figure .blog-image {
+  margin: 0;
+}
+.modal-content .blog-section .blog-figure figcaption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #6a9ac0;
+  text-align: center;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+}
+
 /* ===== CONTACT ===== */
 /* ===== CONTACT SECTION ===== */
 #contact {
